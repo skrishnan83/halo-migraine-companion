@@ -6,7 +6,6 @@ export type RootStackParamList = {
   Splash: undefined;
   Welcome: undefined;
   About: undefined;
-  Login: undefined;
   Signup: undefined;
   ForgotPassword: undefined;
   Home: undefined;

@@ -39,7 +39,7 @@ function friendlyError(code?: string): string {
 
 export default function SignupScreen({ navigation }: ScreenProps<"Signup">) {
   // This name matches the FSM diagram.
-  const logIn = () => navigation.navigate("Login");
+  const logIn = () => navigation.navigate("Welcome");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -68,7 +68,7 @@ export default function SignupScreen({ navigation }: ScreenProps<"Signup">) {
       // A new account goes to Log In, never Home: sign out, then open Log In.
       await signOut(auth);
       Alert.alert("Account created", "Please log in with your new account.");
-      navigation.replace("Login");
+      navigation.replace("Welcome");
     } catch (e) {
       setError(friendlyError((e as { code?: string }).code));
     } finally {

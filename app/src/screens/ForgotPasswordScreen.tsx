@@ -22,7 +22,7 @@ export default function ForgotPasswordScreen({
   navigation,
 }: ScreenProps<"ForgotPassword">) {
   // This name matches the FSM diagram.
-  const backToLogIn = () => navigation.navigate("Login");
+  const backToLogIn = () => navigation.navigate("Welcome");
 
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
