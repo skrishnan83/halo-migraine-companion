@@ -30,7 +30,7 @@ export default function HomeScreen({ navigation }: ScreenProps<"Home">) {
   const logAMigraine = () => navigation.navigate("QuickLog");
   const myMedications = () => navigation.navigate("Medications");
   const history = () => navigation.navigate("History");
-  const symptomCompanion = () => navigation.navigate("Companion");
+  const askHalo = () => navigation.navigate("AskHalo");
   const logOut = () => signOut(auth);
   function tapAttack(item: AttackItem) {
     navigation.navigate("Relief", {
@@ -86,11 +86,7 @@ export default function HomeScreen({ navigation }: ScreenProps<"Home">) {
                   />
                 </View>
               </View>
-              <Button
-                title="Symptom Companion"
-                variant="secondary"
-                onPress={symptomCompanion}
-              />
+              <Button title="Ask halo" variant="secondary" onPress={askHalo} />
             </View>
 
             {alerts.map((a) => (

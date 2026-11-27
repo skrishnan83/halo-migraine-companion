@@ -18,7 +18,7 @@ export type RootStackParamList = {
     relief?: Relief;
   };
   History: undefined;
-  Companion: undefined;
+  AskHalo: undefined;
 };
 
 export type ScreenProps<T extends keyof RootStackParamList> =

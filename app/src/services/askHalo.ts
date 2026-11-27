@@ -1,4 +1,4 @@
-// SYMPTOM COMPANION: answers migraine questions with general information only.
+// ASK HALO: the AI chatbot. Answers migraine questions with general information only.
 import { askAI, type ChatMessage } from "./ai";
 
 // Warning signs that need urgent care. halo checks for these itself,
@@ -32,7 +32,7 @@ export function hasRedFlag(question: string): boolean {
   return RED_FLAGS.some((word) => q.includes(word));
 }
 
-const COMPANION_RULES = `You are halo's Symptom Companion in a migraine tracking app.
+const ASK_HALO_RULES = `You are Ask halo, the AI helper in halo, a migraine tracking app.
 Answer questions about migraine with general, well-established information, in plain friendly language.
 Rules:
 - At most 5 short sentences. No headings, no markdown.
@@ -41,10 +41,10 @@ Rules:
 - If the question mentions a sudden or "worst ever" headache, weakness, numbness, confusion, trouble speaking, fever with a stiff neck, a head injury or vision loss, tell them to call 911 or go to the emergency room now.
 - If the question is not about headache or migraine, say you can only help with migraine questions.`;
 
-// askCompanion(): sends the chat so far plus the new question to the AI.
-export function askCompanion(chat: ChatMessage[], question: string) {
+// getAnswer(): sends the chat so far plus the new question to the AI.
+export function getAnswer(chat: ChatMessage[], question: string) {
   return askAI([
-    { role: "system", content: COMPANION_RULES },
+    { role: "system", content: ASK_HALO_RULES },
     ...chat.slice(-6), // the last few messages, so follow-up questions make sense
     { role: "user", content: question },
   ]);

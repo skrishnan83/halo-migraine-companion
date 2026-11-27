@@ -1,4 +1,4 @@
-// SYMPTOM COMPANION: ask halo a question about migraine. General information only.
+// ASK HALO: the AI chatbot. Ask a question about migraine. General information only.
 import { Ionicons } from "@expo/vector-icons";
 import { useRef, useState, type ComponentRef } from "react";
 import {
@@ -15,7 +15,7 @@ import Button from "../components/Button";
 import FormField from "../components/FormField";
 import type { ScreenProps } from "../navigation/types";
 import type { ChatMessage } from "../services/ai";
-import { askCompanion, hasRedFlag } from "../services/companion";
+import { getAnswer, hasRedFlag } from "../services/askHalo";
 import { colors } from "../theme/colors";
 
 const SUGGESTIONS = [
@@ -24,9 +24,7 @@ const SUGGESTIONS = [
   "When should I see a doctor?",
 ];
 
-export default function CompanionScreen({
-  navigation,
-}: ScreenProps<"Companion">) {
+export default function AskHaloScreen({ navigation }: ScreenProps<"AskHalo">) {
   const [chat, setChat] = useState<ChatMessage[]>([]);
   const [question, setQuestion] = useState("");
   const [urgent, setUrgent] = useState(false);
@@ -47,10 +45,10 @@ export default function CompanionScreen({
     setChat((c) => [...c, { role: "user", content: q }]);
     setThinking(true);
     try {
-      const answer = await askCompanion(chat, q);
+      const answer = await getAnswer(chat, q);
       setChat((c) => [...c, { role: "assistant", content: answer }]);
     } catch (e) {
-      console.warn("Companion failed", e);
+      console.warn("Ask halo failed", e);
       setError("Couldn't get an answer. Check your connection and try again.");
     } finally {
       setThinking(false);
@@ -72,7 +70,7 @@ export default function CompanionScreen({
           <Pressable onPress={() => navigation.goBack()} hitSlop={12}>
             <Text style={styles.back}>‹ Back</Text>
           </Pressable>
-          <Text style={styles.title}>Symptom Companion</Text>
+          <Text style={styles.title}>Ask halo</Text>
           <Text style={styles.intro}>
             Ask a question about migraine. halo gives general information only,
             not a diagnosis.
