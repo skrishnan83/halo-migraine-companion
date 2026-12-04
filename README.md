@@ -2,37 +2,42 @@
 
 **halo** is a mobile app that helps people with migraine log attacks quickly, learn which treatments actually work for them, and share a clear report with their doctor. It is built with React Native (Expo), TypeScript and Firebase, by **BatWarriors LLC**.
 
-> halo gives general information only and is not a substitute for medical advice.
+> halo gives general information only and is not a substitute for medical advice. In an emergency, call 911.
 
 |                       |                                                                                                   |
 | --------------------- | ------------------------------------------------------------------------------------------------- |
-| **Current release**   | Sprint 2: Log a Migraine, Let Someone Know, offline sync, My Medications, relief ratings, History and Trends, PDF report |
-| **Next**              | Sprint 3: the AI layer (treatment insights, Symptom Companion, preventative alerts)                |
+| **Current release**   | Sprint 3: the AI layer — Ask halo (with the red-flag check), AI insight on History and Trends, preventative alerts |
+| **Next**              | Final Presentation (12 minutes)                                                                    |
 | **Platform**          | iPhone and Android, through Expo Go (Expo SDK 58)                                                 |
-| **Video walkthrough** | Sprint 2 on YouTube: SPRINT2_YOUTUBE_LINK · [Sprint 1 on YouTube](https://youtu.be/BMcQFon5g9g)    |
-| **LinkedIn**          | Sprint 2 on LinkedIn: SPRINT2_LINKEDIN_LINK · [Sprint 1 on LinkedIn](https://lnkd.in/p/g-tYanVf) |
+| **Video walkthrough** | Sprint 3 on YouTube: SPRINT3_YOUTUBE_LINK · [Sprint 2](https://youtu.be/BMcQFon5g9g) · [Sprint 1](https://youtu.be/q9u9FglU0hU) · [Proposal](https://youtu.be/Kb44Jap_8og) |
+| **LinkedIn**          | Sprint 3 on LinkedIn: SPRINT3_LINKEDIN_LINK · [Sprint 2](https://lnkd.in/p/g-tYanVf) · [Sprint 1](https://www.linkedin.com/posts/krishnansmita_halo-ai-migraine-care-companion-sprint-activity-7524269944428072960-sfyS) · [Proposal](https://www.linkedin.com/posts/krishnansmita_halo-ai-powered-migraine-care-companion-activity-7511157599111847936-yD9V) |
+| **Portfolio**         | [skrishnan83.github.io](https://skrishnan83.github.io/)                                            |
+
+**Team:** BatWarriors LLC — Smita Krishnan (Developer), Sai Charan Beemara (Project Manager / Team Lead)
+**Client/Advisor:** Dr. Visvasuresh Govindaswamy
 
 ---
 
-## Sprint 2 features (implemented and tested)
+## Sprint 3 features (implemented and tested)
 
 | Feature | What it does |
 | --- | --- |
-| **Home** | Shows "Log a Migraine", "My Medications", "History", the recent attacks, and the sync status ("All synced", "Waiting to sync" or "Offline"). |
-| **Log a Migraine** | Severity from 1 "Mild" to 10 "Extreme" (required), when it started, symptoms and an optional note. "Save" stores the log on the phone first. |
-| **Add a note by voice** | "Tap to speak" records a note and turns it into text with a speech-to-text AI model (Whisper, through Groq). The recording isn't saved to the account. |
-| **Let Someone Know** | At severity 8 to 10, a "This is a severe attack" box appears. "Let Someone Know" opens the phone's share sheet with a ready-made message, so the person can text family or a friend. |
-| **Offline save and sync** | Logs and relief ratings save on the phone with no internet and upload by themselves when the phone is back online. Each log gets its ID on the phone, so a retry never makes a duplicate. |
-| **My Medications** | Add a medication with an optional usual dose, or remove one (it asks first). The list is stored per person in Cloud Firestore. |
-| **Rate relief ("How Did It Go?")** | Tap an attack on Home to record what you took, how much relief you got and when it eased. The card then shows, for example, "Relief: A lot · 1 hr · Sumatriptan 100mg". |
-| **History and Trends** | For 30 days, 90 days or All: attacks, average severity, how often relief was good, average time to relief, attacks per week, "What helps" (Works well, Some help, Little help) and every attack. |
-| **PDF report for the doctor** | "Share PDF Report for My Doctor" makes a PDF on the phone (summary, what helped, every attack) and opens the share sheet. |
+| **Ask halo** | An AI chatbot on Home. Ask a question about migraine, or tap a suggestion. Answers are general information in plain words, never a diagnosis or a dose; questions that are not about migraine are politely refused. |
+| **Red-flag check** | Before any AI call, halo checks the question on the phone for warning signs such as "worst headache", "worst migraine", "slurred" or "stiff neck". If one is found, a red box says "This could need urgent care… call 911". It works even without the AI. |
+| **AI insight** | "Get AI Insight" on History and Trends explains your own numbers in plain words. Only the summary numbers are sent — never your email, notes or dates. "Refresh AI Insight" asks again. |
+| **Preventative alerts** | "More attacks than usual", "Severe attacks this week" and "Medication on many days" appear on Home. They are plain rules, not AI, so the same logs always give the same alert. |
+| **Severity words** | Every severity button shows its word: 1–3 "Mild", 4–6 "Moderate", 7–8 "Severe", 9–10 "Extreme". |
+| **Let Someone Know** | At severity 8 to 10, a ready-made message opens in the share sheet; you choose who receives it. |
 
-The Sprint 2 report, with the UI designs, the test log and the feedback decision log, is in [`docs/sprint-2`](docs/sprint-2/README.md).
+AI models (through the Groq API): `openai/gpt-oss-120b` for Ask halo and the AI insight; `whisper-large-v3-turbo` for voice notes.
+
+## Sprint 2 features
+
+Log a Migraine (severity, start time, symptoms, typed or voice note), offline save and sync, My Medications, rate relief ("How Did It Go?") with time to relief, History and Trends ("What helps", attacks per week), and a PDF report for the doctor. Details are in [`docs/sprint-2`](docs/sprint-2/README.md).
 
 ## Sprint 1 features
 
-Splash, Welcome, About halo, Create Account (15+ character password with a live checklist; a new account opens Log In), Log In (the 3rd failed attempt opens Forgot Password), Forgot Password, staying logged in, Log Out, and private data protected by Firestore security rules. Details are in [`docs/sprint-1`](docs/sprint-1/README.md).
+Splash, Welcome (the log-in screen), About halo, Create Account (15+ character password with a live checklist; a new account returns to log in), Log In (the third failed attempt opens Forgot Password), Forgot Password, staying logged in, Log Out, and private data protected by Firestore security rules. Details are in [`docs/sprint-1`](docs/sprint-1/README.md).
 
 ---
 
@@ -41,26 +46,25 @@ Splash, Welcome, About halo, Create Account (15+ character password with a live 
 - **React Native + Expo** (SDK 58), **TypeScript**
 - **React Navigation** (native stack)
 - **Firebase Authentication** (email and password) and **Cloud Firestore**
-- **AsyncStorage** (log in and the offline waiting list) and **NetInfo** (online or offline)
-- **expo-audio** for voice notes, transcribed by **Whisper** (`whisper-large-v3-turbo`) through the Groq API
-- **expo-print** and **expo-sharing** for the PDF report; React Native **Share** for "Let Someone Know"
+- **AsyncStorage** (log-in and the offline waiting list) and **NetInfo** (online or offline)
+- **Groq API**: `whisper-large-v3-turbo` (voice notes) and `openai/gpt-oss-120b` (Ask halo, AI insight)
+- **expo-audio**, **expo-print** and **expo-sharing**; React Native **Share** for "Let Someone Know"
 
 ## Project structure
 
 ```
 app/
-├── App.tsx                 # navigation: signed-out stack and signed-in stack
+├── App.tsx                 # navigation: signed-out and signed-in screens
 ├── src/
 │   ├── components/         # Button, Chip, FormField, HaloLogo, PasswordChecklist
 │   ├── hooks/              # useAttacks: live list of attacks plus the waiting list
-│   ├── screens/            # Splash, Welcome, About, Log In, Sign Up, Forgot Password,
-│   │                       # Home, Log a Migraine (QuickLog), My Medications,
-│   │                       # How Did It Go? (Relief), History
-│   ├── services/           # firebase, userProfile, attackQueue (offline save and sync),
-│   │                       # medications, transcribe (voice), report (PDF)
-│   ├── navigation/         # route types
-│   ├── theme/              # halo colours
-│   └── utils/              # password rules, sign-up state, relief labels, stats
+│   ├── screens/            # Splash, Welcome, About, Signup, ForgotPassword, Home,
+│   │                       # QuickLog, Relief, Medications, History, AskHalo
+│   ├── services/           # firebase, userProfile, attackQueue, medications,
+│   │                       # transcribe, report, ai, insights, askHalo
+│   ├── navigation/         # screen list
+│   ├── theme/              # halo colors
+│   └── utils/              # passwordRules, signupState, relief, stats, alerts
 ├── .env.example            # the variables you need (no real keys)
 └── package.json
 docs/
@@ -70,28 +74,28 @@ docs/
 
 ## Data in Cloud Firestore
 
-Everything a person saves lives under their own user ID:
-
 ```
 users/{uid}                     # profile
 users/{uid}/attacks/{attackId}  # each migraine log and its relief rating
 users/{uid}/medications/{id}    # My Medications
 ```
 
+Nothing from Ask halo is saved.
+
 ## Getting started
 
-**You need:** Node.js (LTS), the **Expo Go** app on your phone, a Firebase project with **Email/Password** sign-in and **Cloud Firestore** turned on, and a Groq API key for voice notes.
+**You need:** Node.js (LTS), the **Expo Go** app on your phone, a Firebase project with **Email/Password** sign-in and **Cloud Firestore** turned on, and a Groq API key.
 
 ```bash
 git clone https://github.com/skrishnan83/halo-migraine-companion.git
 cd halo-migraine-companion
-git switch Sprint2
+git switch Sprint3
 cd app
 npm install
 npx expo start              # scan the QR code with Expo Go
 ```
 
-If the phone can't reach the laptop (for example on a shared or office Wi-Fi network), start with `npx expo start --tunnel`. Voice notes need the microphone turned on for Expo Go in the phone's Settings.
+If the phone can't reach the laptop, start with `npx expo start --tunnel`. Voice notes need the microphone turned on for Expo Go in the phone's Settings.
 
 ### Environment variables
 
@@ -122,13 +126,13 @@ service cloud.firestore {
 
 ## Testing
 
-Sprint 2 was tested by hand on a real iPhone (Expo Go) with a test account against the live Firebase project: 18 tests, all passed. Every test, with its expected result, actual result and date, is in the [Sprint 2 test log](docs/sprint-2/test-log.md). Automated tests are planned for Sprint 4.
+The whole app was tested by hand on a real iPhone (Expo Go) with test accounts against the live Firebase project and the Groq AI service: **34 final tests, all passed on 11/27/2026**, with screenshots.
 
 ## Known issues
 
-- Voice notes need internet, because the speech-to-text service is online.
-- Adding or removing a medication needs internet; logs and relief ratings save offline.
-- The PDF covers the chosen range (30 days, 90 days or All).
+- The AI, voice notes and medication changes need internet; logs, relief ratings, alerts and the red-flag check work offline.
+- The Groq key is inside the app for now; it should move to a server.
+- AI wording can change between answers; the rules and the red-flag check keep it safe.
 
 ## Roadmap
 
@@ -136,10 +140,10 @@ Sprint 2 was tested by hand on a real iPhone (Expo Go) with a test account again
 | ------ | ----------- | ------ |
 | 0 | Approved proposal and project repository | ✅ Done |
 | 1 | Splash, Welcome, About halo, Create Account, Log In, Forgot Password | ✅ Done |
-| 2 | Log a Migraine (with voice note and Let Someone Know), offline sync, My Medications, relief ratings, History and Trends, PDF report for the doctor | ✅ Done |
-| 3 | AI layer: treatment insights, Symptom Companion, preventative alerts | 🔄 Next |
-| 4 | Testing and demo: security review, automated tests, accessibility | Planned |
+| 2 | Log a Migraine (voice note, Let Someone Know), offline sync, My Medications, relief ratings, History and Trends, PDF report | ✅ Done |
+| 3 | AI layer: Ask halo, AI insight, preventative alerts | ✅ Done |
+| 4 | Final Presentation | Planned |
 
-**Future work:** scan a medication (box or barcode) to add it to My Medications.
+**Future work:** scan a medicine box to add it, help to see the doctor, a user-set SOS warning, AI calls through a server, and — with consent — machine learning on collected data.
 
 BatWarriors LLC
