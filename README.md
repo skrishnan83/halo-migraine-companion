@@ -10,7 +10,7 @@
 | **Next**              | Final Presentation (12 minutes)                                                                    |
 | **Platform**          | iPhone and Android, through Expo Go (Expo SDK 58)                                                 |
 | **Video walkthrough** | [Sprint 3](https://youtu.be/epBtHVunOsk) · [Sprint 2](https://youtu.be/BMcQFon5g9g) · [Sprint 1](https://youtu.be/q9u9FglU0hU) · [Proposal](https://youtu.be/Kb44Jap_8og) |
-| **LinkedIn**          | [Sprint 3]SPRINT3_LINKEDIN_LINK · [Sprint 2](https://lnkd.in/p/g-tYanVf) · [Sprint 1](https://www.linkedin.com/posts/krishnansmita_halo-ai-migraine-care-companion-sprint-activity-7524269944428072960-sfyS) · [Proposal](https://www.linkedin.com/posts/krishnansmita_halo-ai-powered-migraine-care-companion-activity-7511157599111847936-yD9V) |
+| **LinkedIn**          | [Sprint 3](https://lnkd.in/p/gRFcVj63) · [Sprint 2](https://lnkd.in/p/g-tYanVf) · [Sprint 1](https://www.linkedin.com/posts/krishnansmita_halo-ai-migraine-care-companion-sprint-activity-7524269944428072960-sfyS) · [Proposal](https://www.linkedin.com/posts/krishnansmita_halo-ai-powered-migraine-care-companion-activity-7511157599111847936-yD9V) |
 | **Portfolio**         | [skrishnan83.github.io](https://skrishnan83.github.io/)                                            |
 
 **Team:** BatWarriors LLC — Smita Krishnan (Developer), Sai Charan Beemara (Project Manager / Team Lead)
