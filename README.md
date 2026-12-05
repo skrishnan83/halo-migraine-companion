@@ -1,6 +1,6 @@
-# halo — AI migraine care companion
+# Design and Implementation of halo: An AI-Enhanced Migraine Monitoring, Patient Safety, Health Analytics, and Personalized Care Support System for iOS Using React Native, Expo, TypeScript, Firebase, and Groq AI (GPT-OSS 120B and Whisper), Following Agile Scrum Methodology
 
-**halo** is a mobile app that helps people with migraine log attacks quickly, learn which treatments actually work for them, and share a clear report with their doctor. It is built with React Native (Expo), TypeScript and Firebase, by **BatWarriors LLC**.
+**halo** is a mobile app that helps people with migraine log attacks quickly, learn which treatments actually work for them, and share a clear report with their doctor. It is built with React Native (Expo), TypeScript, Firebase and Groq AI (GPT-OSS 120B and Whisper), by **BatWarriors LLC**.
 
 > halo gives general information only and is not a substitute for medical advice. In an emergency, call 911.
 
