@@ -42,8 +42,9 @@ export default function AboutScreen({ navigation }: ScreenProps<"About">) {
         </View>
 
         <Text style={styles.next}>
-          Coming next: relief ratings, history and trends, and a report to share
-          with your doctor.
+          With relief ratings, history and trends, and a report to share with
+          your doctor. AI Ask halo and AI insights to know whats working for
+          you! And preventative alerts to share with your doctors.
         </Text>
 
         <Text style={styles.disclaimer}>
